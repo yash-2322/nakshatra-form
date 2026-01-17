@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>નક્ષત્ર પ્લેટિનમ - સભ્ય નોંધણી</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Noto Sans Gujarati', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .form-header {
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+        
+        .society-title {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .form-subtitle {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+        
+        .form-description {
+            background: #f8f9fa;
+            padding: 20px 30px;
+            border-bottom: 3px solid #8B0000;
+        }
+        
+        .description-text {
+            color: #666;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+        
+        .required-note {
+            color: #dc3545;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .form-body {
+            padding: 30px;
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #8B0000;
+        }
+        
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #8B0000;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-icon {
+            margin-right: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+        
+        .required {
+            color: #dc3545;
+            margin-left: 3px;
+        }
+        
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 15px;
+            font-family: 'Noto Sans Gujarati', sans-serif;
+            transition: all 0.3s;
+        }
+        
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: #8B0000;
+            box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.1);
+        }
+        
+        .form-textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .help-text {
+            font-size: 13px;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            margin-top: 15px;
+        }
+        
+        .checkbox-input {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            margin-top: 3px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        
+        .submit-section {
+            text-align: center;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #8B0000 0%, #DC143C 100%);
+            color: white;
+            border: none;
+            padding: 15px 50px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.3);
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(139, 0, 0, 0.4);
+        }
+        
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #c3e6cb;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .success-message.show {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+        
+        .error-message {
+            display: none;
+            background: #f8d7da;
+            color: #721c24;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #f5c6cb;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .error-message.show {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+        
+        .loading {
+            display: none;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+        
+        .loading.show {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #ffffff;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .form-row,
+            .form-row-3 {
+                grid-template-columns: 1fr;
+            }
+            
+            .society-title {
+                font-size: 28px;
+            }
+            
+            .form-body {
+                padding: 20px;
+            }
+            
+            .form-section {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <div class="form-header">
+            <div class="society-title">નક્ષત્ર પ્લેટિનમ</div>
+            <div class="form-subtitle">સભ્ય માહિતી નોંધણી ફોર્મ</div>
+        </div>
+        
+        <div class="form-description">
+            <p class="description-text">
+                આ ફોર્મ ભરીને તમે નક્ષત્ર પ્લેટિનમ સોસાયટીમાં તમારી સભ્યપદની માહિતી અપડેટ કરી શકો છો. કૃપા કરીને બધી માહિતી યોગ્ય રીતે ભરો.
+            </p>
+            <p class="required-note">* વડે ચિહ્નિત થયેલ ક્ષેત્રો ફરજીયાત છે</p>
+        </div>
+        
+        <!-- REPLACE THE URL BELOW WITH YOUR GOOGLE APPS SCRIPT WEB APP URL -->
+        <form id="memberForm" action="https://script.google.com/macros/s/AKfycbxEDZJ4BU8JChpkH-7x_yyAG25CmuKbRjdo8pwfEmARhB7xKkr0d9xK_IXMI_jGa0r-jg/exec" method="POST" class="form-body">
+            
+            <!-- Basic Information -->
+            <div class="form-section">
+                <div class="section-title">
+                    <span class="section-icon">🏠</span>
+                    મૂળભૂત માહિતી
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">ફ્લેટ નંબર <span class="required">*</span></label>
+                        <input type="text" class="form-input" name="Flat_Number" required placeholder="દા.ત. A-101">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">સભ્ય નંબર</label>
+                        <input type="text" class="form-input" name="Member_Number" placeholder="જો હોય તો">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">ફ્લેટ માલિકનું નામ <span class="required">*</span></label>
+                    <input type="text" class="form-input" name="Owner_Name" required placeholder="સંપૂર્ણ નામ લખો">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">પુત્ર/પત્ની અથવા પુત્રીનું નામ</label>
+                    <input type="text" class="form-input" name="Relative_Name" placeholder="સંપૂર્ણ નામ લખો">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">જન્મ તારીખ <span class="required">*</span></label>
+                        <input type="date" class="form-input" name="Date_of_Birth" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">અવયવ (વર્ષ)</label>
+                        <input type="number" class="form-input" name="Age" placeholder="દા.ત. 35" min="0" max="120">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Information -->
+            <div class="form-section">
+                <div class="section-title">
+                    <span class="section-icon">📞</span>
+                    સંપર્ક માહિતી
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">મોબાઇલ નંબર <span class="required">*</span></label>
+                        <input type="tel" class="form-input" name="Mobile_Number" required placeholder="10 અંકનો નંબર" pattern="[0-9]{10}">
+                        <div class="help-text">10 અંકનો મોબાઇલ નંબર દાખલ કરો</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">ઈ-મેઇલ <span class="required">*</span></label>
+                        <input type="email" class="form-input" name="Email" required placeholder="example@email.com">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">વ્યવસાય/સરનામું</label>
+                    <textarea class="form-textarea" name="Occupation_Address" placeholder="તમારા વ્યવસાય અને ઓફિસનું સરનામું લખો"></textarea>
+                </div>
+            </div>
+            
+            <!-- Resident Information -->
+            <div class="form-section">
+                <div class="section-title">
+                    <span class="section-icon">👥</span>
+                    રહેવાસી માહિતી
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">રેસીડેન્ટ સભ્ય/અસભ્યનું નામ</label>
+                    <input type="text" class="form-input" name="Resident_Name" placeholder="જો અલગ હોય તો">
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">રેસીડેન્ટ જન્મ તારીખ</label>
+                        <input type="date" class="form-input" name="Resident_DOB">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">રેસીડેન્ટ મોબાઇલ નંબર</label>
+                        <input type="tel" class="form-input" name="Resident_Mobile" placeholder="10 અંકનો નંબર" pattern="[0-9]{10}">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">રેસીડેન્ટ વ્યવસાય/સરનામું</label>
+                    <textarea class="form-textarea" name="Resident_Occupation" placeholder="રેસીડેન્ટ સભ્યના વ્યવસાય અને સરનામાની માહિતી"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">ફ્લેટમાં રહેતા સભ્યોની સંખ્યા</label>
+                    <div class="form-row-3">
+                        <input type="number" class="form-input" name="Male_Count" placeholder="પુરુષ" min="0" max="50">
+                        <input type="number" class="form-input" name="Female_Count" placeholder="સ્ત્રી" min="0" max="50">
+                        <input type="number" class="form-input" name="Children_Count" placeholder="બાળકો" min="0" max="50">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Utility Information -->
+            <div class="form-section">
+                <div class="section-title">
+                    <span class="section-icon">⚡</span>
+                    યુટીલીટી માહિતી
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">UGVCL સભ્ય નંબર</label>
+                        <input type="text" class="form-input" name="UGVCL_Number" placeholder="બિજલી કનેક્શન નંબર">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">આધારશિલા નંબર</label>
+                        <input type="text" class="form-input" name="Aadharsila_Number" placeholder="આધારશિલા નંબર">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Vehicle Information -->
+            <div class="form-section">
+                <div class="section-title">
+                    <span class="section-icon">🚗</span>
+                    વાહન માહિતી
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">કાર નંબર (RTO)</label>
+                    <input type="text" class="form-input" name="Car_Number" placeholder="દા.ત. GJ-01-AB-1234">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">ટૂવ્હીલર વાહન નંબર</label>
+                    <input type="text" class="form-input" name="Bike_Number" placeholder="દા.ત. GJ-01-CD-5678">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">અન્ય વાહન માહિતી</label>
+                    <textarea class="form-textarea" name="Other_Vehicle" placeholder="જો અન્ય કોઈ વાહન હોય તો તેની માહિતી આપો"></textarea>
+                </div>
+            </div>
+            
+            <!-- Emergency Information -->
+            <div class="form-section">
+                <div class="section-title">
+                    <span class="section-icon">🚨</span>
+                    કટોકટી માહિતી
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">બ્લડ ગ્રૂપ</label>
+                        <select class="form-select" name="Blood_Group">
+                            <option value="">પસંદ કરો</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">કટોકટી સંપર્ક નંબર <span class="required">*</span></label>
+                        <input type="tel" class="form-input" name="Emergency_Contact" required placeholder="10 અંકનો નંબર" pattern="[0-9]{10}">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">કટોકટી સંપર્ક વ્યક્તિનું નામ <span class="required">*</span></label>
+                    <input type="text" class="form-input" name="Emergency_Name" required placeholder="સંપૂર્ણ નામ">
+                </div>
+            </div>
+            
+            <!-- Declaration -->
+            <div class="form-section">
+                <div class="section-title">
+                    <span class="section-icon">📋</span>
+                    ઘોષણા
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" class="checkbox-input" id="declaration" name="Declaration" value="Agreed" required>
+                    <label for="declaration" class="form-label" style="margin-bottom: 0;">
+                        હું પ્રમાણિત કરું છું કે ઉપરોક્ત બધી માહિતી સાચી અને યોગ્ય છે. હું સોસાયટીના નિયમો અને શરતોનું પાલન કરવા સંમત છું. <span class="required">*</span>
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Submit Button -->
+            <div class="submit-section">
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    ફોર્મ સબમિટ કરો
+                    <span class="loading" id="loading"></span>
+                </button>
+                <div id="successMessage" class="success-message">
+                    ✅ તમારી માહિતી સફળતાપૂર્વક સબમિટ થઈ ગઈ છે! આભાર.
+                </div>
+                <div id="errorMessage" class="error-message">
+                    ❌ કંઈક ખોટું થયું. કૃપા કરીને ફરી પ્રયાસ કરો.
+                </div>
+            </div>
+        </form>
+    </div>
+    
+    <script>
+        document.getElementById('memberForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const loading = document.getElementById('loading');
+            const successMsg = document.getElementById('successMessage');
+            const errorMsg = document.getElementById('errorMessage');
+            
+            // Show loading
+            submitBtn.disabled = true;
+            loading.classList.add('show');
+            successMsg.classList.remove('show');
+            errorMsg.classList.remove('show');
+            
+            // Get form data
+            const formData = new FormData(this);
+            
+            // Submit to Google Apps Script
+            fetch(this.action, {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                // Hide loading
+                loading.classList.remove('show');
+                submitBtn.disabled = false;
+                
+                if (data.result === 'success') {
+                    // Show success message
+                    successMsg.classList.add('show');
+                    successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    
+                    // Reset form after 2 seconds
+                    setTimeout(() => {
+                        this.reset();
+                    }, 2000);
+                } else {
+                    // Show error message
+                    errorMsg.classList.add('show');
+                    errorMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                loading.classList.remove('show');
+                submitBtn.disabled = false;
+                errorMsg.classList.add('show');
+                errorMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            });
+        });
+    </script>
+</body>
+</html>
